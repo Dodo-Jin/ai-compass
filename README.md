@@ -14,14 +14,19 @@ AI 툴 디렉토리 + 챗봇 파이프라인 추천 플랫폼 (Bootstrap 5 / Fle
 
 ## 처음 한 번만 할 일
 
-1. `ai_compass` DB를 만들고 `db/`의 SQL을 실행합니다. (`utf8mb4`)
+1. `db/`의 SQL을 **아래 순서대로 한 번씩** 실행합니다. `schema.sql`이 `ai_compass` DB(`utf8mb4`)를 만들어 주므로 DB를 미리 만들 필요는 없습니다.
+   1. `db/schema.sql`
+   2. `db/migrations/001_add_model_columns.sql`
+   3. `db/migrations/002_seed_models.sql` (AI 툴 20개)
+   4. `db/migrations/003_seed_demo_activity.sql` (시연용 사용자·즐겨찾기·리뷰·파이프라인)
+   5. `db/migrations/004_fix_logo_urls.sql`
 2. 저장소 루트에서 `.env.example`을 `.env`로 복사하고 `DB_PASSWORD`에 본인 MySQL root 비밀번호를 입력합니다.
 3. IntelliJ에서 저장소 루트가 아니라 `server` 폴더를 열고 `AiCompassApplication`을 실행합니다.
 
 ## 실행
 ```bash
-cp .env.example .env      # 값 채우기
-cd server && gradle bootRun     # gradle 미설치 시 IntelliJ에서 server 폴더를 Gradle 프로젝트로 열고 AiCompassApplication 실행
+cp .env.example .env      # DB_PASSWORD 등 값 채우기 (이미 만들었다면 생략)
+cd server && ./gradlew bootRun   # Gradle 설치 불필요(wrapper 포함). 또는 IntelliJ에서 server 폴더를 열고 AiCompassApplication 실행
 ```
 `http://localhost:3000` 에서 `client/` 가 정적으로 서빙됩니다.
 
